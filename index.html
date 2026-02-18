@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecosystem Maturity Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Ecosystem Maturity Analysis</h1>
+            <p>Startup Funding Stages Distribution</p>
+        </header>
+
+        <section id="controls">
+            <div class="control-group">
+                <label for="year-slider">Year Range: <span id="year-val">2015 - 2026</span></label>
+                <div class="slider-container">
+                    <input type="range" id="year-min" min="2015" max="2026" value="2015">
+                    <input type="range" id="year-max" min="2015" max="2026" value="2026">
+                </div>
+            </div>
+            <div class="control-group">
+                <label for="industry-select">Filter by Industry:</label>
+                <select id="industry-select" multiple>
+                    <option value="all" selected>All Industries</option>
+                    <!-- Options populated by JS -->
+                </select>
+                <small>Hold Ctrl/Cmd to select multiple</small>
+            </div>
+
+            <div class="control-group">
+                <label for="country-select">Filter by Country:</label>
+                <select id="country-select" multiple>
+                    <option value="all" selected>All Countries</option>
+                    <!-- Options populated by JS -->
+                </select>
+                <small>Hold Ctrl/Cmd to select multiple</small>
+            </div>
+        </section>
+
+        <div id="views-container">
+            <!-- PAGE 1: Maturity ONLY -->
+            <div id="view-maturity" class="view-section active">
+                <div class="chart-card fullscreen-card">
+                    <div class="card-header">
+                        <h2>Ecosystem Maturity Analysis</h2>
+                        <select id="maturity-group-by">
+                            <option value="Country">Group by Country</option>
+                            <option value="Industry">Group by Industry</option>
+                        </select>
+                    </div>
+                    <div class="chart-layout">
+                        <div id="chart-bar-stages" class="chart-container"></div>
+                        <div id="insights-sidebar" class="insights-sidebar">
+                            <h3>Key Insights</h3>
+                            <div id="insights-content">
+                                <!-- Dynamic content will go here -->
+                                <p>Loading insights...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="chart-desc">
+                        <strong>Overview:</strong> This stacked bar chart visualizes the funding lifecycle composition
+                        across different regions or sectors.
+                        <br><strong>What to look for:</strong> Tall bars indicate high startup activity. The proportion
+                        of colors reveals "Maturity":
+                        Blue segments (Seed) indicate emerging ecosystems, while Orange/Red segments (Series C/IPO)
+                        indicate mature markets.
+                        Use the "Group by" dropdown to see if industries (like AI) have different maturity profiles
+                        compared to countries.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="tooltip" class="tooltip" style="opacity:0;"></div>
+    <script src="main.js"></script>
+    <script>
+        // Simple helper to populate sidebar if main.js is slow or fails
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!document.getElementById('insights-content').innerHTML) {
+                document.getElementById('insights-content').innerHTML = "<p>Select filters to see insights.</p>";
+            }
+        });
+    </script>
+</body>
+
+</html>
